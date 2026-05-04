@@ -11,7 +11,6 @@ import java.util.Collection;
 import java.util.List;
 
 @Entity
-@Table
 public class User implements UserDetails {
 
     @Id
@@ -75,8 +74,9 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if(this.role == UserEnums.ADMIN) return List.of(new SimpleGrantedAuthority("USER_ADMIN"));
-            else return List.of(new SimpleGrantedAuthority("USER_CLIENTE"));
+        if(this.role == UserEnums.ADMIN) return List.of(new SimpleGrantedAuthority("ROLE_ADMIN")
+        , new SimpleGrantedAuthority("ROLE_USER"));
+        else return List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
     @Override
